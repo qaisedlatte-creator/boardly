@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Class-based dark mode — next-themes sets .dark on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Map CSS custom properties to Tailwind v4 utility tokens */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border-color);
+  --color-accent: #2D5BFF;
+  --color-accent-hover: #1E47E0;
+  --color-accent-muted: rgb(45 91 255 / 0.08);
+
+  /* Typography */
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Border radius */
+  --radius-card: 1rem;
+  --radius-btn: 0.625rem;
+}
+
+/* Light mode tokens */
+:root {
+  --background: #FAFAF7;
+  --surface: #F4F4F0;
+  --foreground: #0E0E10;
+  --muted: #5C5C61;
+  --border-color: #E5E5E0;
+}
+
+/* Dark mode tokens */
+.dark {
+  --background: #0A0A0B;
+  --surface: #141417;
+  --foreground: #F5F4F1;
+  --muted: #8B8B8E;
+  --border-color: #1F1F23;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgb(45 91 255 / 0.12);
+  color: var(--foreground);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #2D5BFF;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Font display utility */
+.font-display {
+  font-family: var(--font-display);
+}
